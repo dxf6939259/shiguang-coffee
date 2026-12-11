@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>苏生斗牛</title>
+<style type="text/css">
+	body{ font-family:"Microsoft YaHei",Arial,sans-serif; }
+	#board{ margin-left:60px; }
+	.row{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
+	.item{ display:flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid #ddd; border-radius:6px; background:#fafafa; }
+	.item label{ display:flex; align-items:center; gap:4px; cursor:pointer; user-select:none; }
+	.card-name{ display:inline-block; min-width:22px; text-align:center; font-weight:bold; }
+	.count{ width:54px; padding:2px 4px; border:1px solid #bbb; border-radius:4px; }
+	.count:disabled{ background:#eee; color:#aaa; }
+	#btn-bar{ margin-left:60px; }
+	button{ padding:6px 20px; font-size:15px; cursor:pointer; }
+	#display{ margin-top:16px; font-size:18px; font-weight:bold; color:#c0392b; }
+	.hint{ margin-left:60px; color:#888; font-size:13px; }
+</style>
+</head>
+<body>
+	<div id="board"></div>
+	<div id="btn-bar">
+		<button onclick="calc()">确定</button>
+		<div id="display">结果：</div>
+	</div>
+	<div class="hint">勾选牌后可选择该牌的张数（1~4），总计需为 5 张。</div>
+
+<script type="text/javascript">
+	// 牌面定义：v 为点数（J/Q/K/王 均按 10 计），t 为显示文字
+	var CARDS = [
+		{v:1,  t:'A'},
+		{v:2,  t:'2'},
+		{v:3,  t:'3'},
+		{v:4,  t:'4'},
+		{v:5,  t:'5'},
+		{v:6,  t:'6'},
+		{v:7,  t:'7'},
+		{v:8,  t:'8'},
+		{v:9,  t:'9'},
+		{v:10, t:'10'},
+		{v:10, t:'J'},
+		{v:10, t:'Q'},
+		{v:10, t:'K'},
+		{v:10, t:'王'}
+	];
+
+	/* ---------- 生成界面：每张牌 = 勾选框 + 数量下拉框 ---------- */
+	(function buildBoard(){
+		var board = document.getElementById('board');
+		var row = null;
+
+		CARDS.forEach(function(card, idx){
+			if(idx % 4 === 0){
+				row = document.createElement('div');
+				row.className = 'row';
+				board.appendChild(row);
+			}
+
+			var item = document.createElement('div');
+			item.className = 'item';
+
+			// 勾选框
+			var label = document.createElement('label');
+			var cb = document.createElement('input');
+			cb.type = 'checkbox';
+			cb.name = 'puke';
+			cb.value = card.v;
+			cb.setAttribute('data-text', card.t);
+
+			var nameSpan = document.createElement('span');
+			nameSpan.className = 'card-name';
+			nameSpan.textContent = card.t;
+
+			label.appendChild(cb);
+			label.appendChild(nameSpan);
+
+			// 数量下拉框，默认 1，未勾选时禁用
+			var sel = document.createElement('select');
+			sel.className = 'count';
+			sel.disabled = true;
+			for(var n = 1; n <= 8; n++){
+				var opt = document.createElement('option');
+				opt.value = n;
+				opt.textContent = n;
+				sel.appendChild(opt);
+			}
+			sel.value = 1;
+
+			// 勾选状态联动数量框
+			cb.addEventListener('change', function(){
+				sel.disabled = !cb.checked;
+			});
+
+			item.appendChild(label);
+			item.appendChild(sel);
+			row.appendChild(item);
+		});
+	})();
+
+	/* ---------- 计算 ---------- */
+	function calc(){
+		var boxes = document.getElementsByName('puke');
+		var cards = [];   // 按张数展开后的牌，重复的牌会出现多次
+
+		for(var i = 0; i < boxes.length; i++){
+			if(!boxes[i].checked) continue;
+
+			var sel = boxes[i].closest('.item').querySelector('.count');
+			var num = parseInt(sel.value, 10) || 1;
+
+			for(var c = 0; c < num; c++){
+				cards.push({
+					val:  parseInt(boxes[i].value, 10),
+					text: boxes[i].getAttribute('data-text')
+				});
+			}
+		}
+
+		var display = document.getElementById('display');
+
+		if(cards.length !== 5){
+			display.innerHTML = '选择数量有错，请保证总共选中 5 张牌（当前 ' + cards.length + ' 张）';
+			return;
+		}
+
+		var best = null;   // {score, three:[i,j,k], rest:[a,b]}
+
+		for(var i = 0; i < 5; i++){
+			for(var j = i + 1; j < 5; j++){
+				for(var k = j + 1; k < 5; k++){
+					var sum = cards[i].val + cards[j].val + cards[k].val;
+					if(sum % 10 !== 0) continue;   // 三张必须凑成 10 的倍数
+
+					var rest = [];
+					for(var t = 0; t < 5; t++){
+						if(t !== i && t !== j && t !== k) rest.push(t);
+					}
+
+					var yu = (cards[rest[0]].val + cards[rest[1]].val) % 10;
+					var score = (yu === 0) ? 10 : yu;   // 10 代表牛牛
+
+					// 多种组合时取最大的牛
+					if(!best || score > best.score){
+						best = {score: score, three: [i, j, k], rest: rest};
+					}
+				}
+			}
+		}
+
+		if(!best){
+			display.innerHTML = '无牛';
+			return;
+		}
+
+		var name     = (best.score === 10) ? '牛牛' : ('牛' + best.score);
+		var threeTxt = best.three.map(function(x){ return cards[x].text; }).join(',');
+		var restTxt  = best.rest.map(function(x){ return cards[x].text; }).join(',');
+
+		display.innerHTML = name + '：三张(' + threeTxt + ') + 两张(' + restTxt + ')';
+	}
+</script>
+</body>
+</html>
