@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光咖啡 · 望京手冲专门店</title>
+<meta name="description" content="望京阜通东大街的手冲咖啡馆，每周二、周五现烘豆，安静有插座，适合办公与独处。营业时间 9:00–21:00。">
+<meta property="og:title" content="拾光咖啡 · 望京手冲专门店">
+<meta property="og:description" content="每周现烘豆，安静适合办公与独处。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "拾光咖啡",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "阜通东大街 6 号院 1 号楼底商",
+    "addressLocality": "北京市朝阳区",
+    "postalCode": "100102"
+  },
+  "telephone": "+86-10-8888-6666",
+  "openingHours": "Mo-Su 09:00-21:00"
+}
+</script>
+<style>
+:root{
+  --ink:#1f1b16; --muted:#6b6259; --bg:#faf7f2;
+  --card:#fff; --line:#ece5db; --accent:#a0522d;
+  --radius:14px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+header{
+  position:sticky; top:0; z-index:10;
+  background:rgba(250,247,242,.93);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:.08em;font-size:18px}
+.links a{color:var(--muted);text-decoration:none;font-size:15px;margin-left:22px}
+.links a:hover{color:var(--accent)}
+@media(max-width:640px){.links{display:none}}
+
+.hero{padding:72px 0 52px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.25;letter-spacing:-.01em}
+.hero p{margin-top:16px;color:var(--muted);font-size:17px;max-width:34em}
+.btn{
+  display:inline-block;margin-top:28px;background:var(--accent);color:#fff;
+  text-decoration:none;padding:13px 26px;border-radius:999px;
+  font-weight:600;font-size:15px;
+}
+.btn:hover{filter:brightness(.94)}
+
+section{padding:52px 0}
+h2{font-size:clamp(22px,4vw,30px);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:30px;font-size:15px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px}
+.price{color:var(--accent);font-weight:700;margin-top:12px;font-size:15px}
+
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.info > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.info dt{font-size:13px;color:var(--muted);margin-bottom:4px}
+.info dd{font-size:15.5px}
+
+form{display:grid;gap:12px;max-width:460px}
+input,textarea{
+  font:inherit;padding:12px 14px;border:1px solid #ddd3c6;
+  border-radius:10px;background:#fff;color:var(--ink);
+}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{
+  font:inherit;cursor:pointer;border:0;background:var(--ink);color:#fff;
+  padding:13px;border-radius:10px;font-weight:600;
+}
+button:hover{background:#3a322a}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <span class="logo">拾光咖啡</span>
+    <nav class="links">
+      <a href="#menu">菜单</a>
+      <a href="#about">关于</a>
+      <a href="#visit">到店</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>一杯慢慢冲的咖啡<br>在望京等你</h1>
+    <p>每周二、周五现烘豆，手冲与意式并行。安静、有插座、不限时，适合办公与独处。</p>
+    <a class="btn" href="tel:+861088886666">打电话订位</a>
+  </div>
+
+  <section id="menu" class="wrap">
+    <h2>常驻菜单</h2>
+    <p class="sub">豆单每周更换，以店内黑板为准。</p>
+    <div class="grid">
+      <article class="card">
+        <h3>手冲单品</h3>
+        <p>埃塞俄比亚 / 哥伦比亚 / 云南，可指定水温与粉水比。</p>
+        <p class="price">¥38</p>
+      </article>
+      <article class="card">
+        <h3>冰滴冷萃</h3>
+        <p>12 小时低温萃取，当日限量供应。</p>
+        <p class="price">¥32</p>
+      </article>
+      <article class="card">
+        <h3>燕麦拿铁</h3>
+        <p>双份浓缩配燕麦奶，不加糖也好喝。</p>
+        <p class="price">¥30</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2>关于这家店</h2>
+    <p class="sub">2019 年开业，一台烘豆机，两个常驻咖啡师。</p>
+    <div class="grid">
+      <article class="card"><h3>自家烘焙</h3><p>每周二、周五烘豆，出炉三天内用完。</p></article>
+      <article class="card"><h3>安静优先</h3><p>不设外放音乐，靠窗位有独立插座。</p></article>
+      <article class="card"><h3>可包场</h3><p>周日下午可预约小型分享会，最多 15 人。</p></article>
+    </div>
+  </section>
+
+  <section id="visit" class="wrap">
+    <h2>到店信息</h2>
+    <p class="sub">地铁 14 号线阜通站 A 口步行 6 分钟。</p>
+    <dl class="info">
+      <div><dt>地址</dt><dd>朝阳区阜通东大街 6 号院 1 号楼底商</dd></div>
+      <div><dt>营业时间</dt><dd>每天 9:00 – 21:00</dd></div>
+      <div><dt>电话</dt><dd><a href="tel:+861088886666">010-8888 6666</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>留个联系方式</h2>
+    <p class="sub">包场、团购或豆子预订，当天回复。</p>
+    <form action="https://formspree.io/f/REPLACE_ME" method="POST">
+      <input name="name" placeholder="称呼" required>
+      <input name="contact" placeholder="手机号或微信" required>
+      <textarea name="message" rows="4" placeholder="想咨询什么？" required></textarea>
+      <button type="submit">发送</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 拾光咖啡</div>
+</footer>
+
+</body>
+</html>
