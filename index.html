@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>拾光咖啡 · 望京手冲专门店</title>
+<title>拾光咖啡</title>
 <meta name="description" content="望京阜通东大街的手冲咖啡馆，每周二、周五现烘豆，安静有插座，适合办公与独处。营业时间 9:00–21:00。">
 <meta property="og:title" content="拾光咖啡 · 望京手冲专门店">
 <meta property="og:description" content="每周现烘豆，安静适合办公与独处。">
@@ -50,7 +50,7 @@ header{
 .logo{font-weight:700;letter-spacing:.08em;font-size:18px}
 .links a{color:var(--muted);text-decoration:none;font-size:15px;margin-left:22px}
 .links a:hover{color:var(--accent)}
-@media(max-width:640px){.links{display:none}}
+section[id]{scroll-margin-top:80px}
 
 .hero{padding:72px 0 52px}
 .hero h1{font-size:clamp(28px,6vw,46px);line-height:1.25;letter-spacing:-.01em}
@@ -65,20 +65,20 @@ header{
 section{padding:52px 0}
 h2{font-size:clamp(22px,4vw,30px);margin-bottom:8px}
 .sub{color:var(--muted);margin-bottom:30px;font-size:15px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .card h3{font-size:17px;margin-bottom:6px}
 .card p{color:var(--muted);font-size:14.5px}
 .price{color:var(--accent);font-weight:700;margin-top:12px;font-size:15px}
 
-.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .info > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .info dt{font-size:13px;color:var(--muted);margin-bottom:4px}
 .info dd{font-size:15.5px}
 
 form{display:grid;gap:12px;max-width:460px}
 input,textarea{
-  font:inherit;padding:12px 14px;border:1px solid #ddd3c6;
+  width:100%;min-width:0;font:inherit;padding:12px 14px;border:1px solid #ddd3c6;
   border-radius:10px;background:#fff;color:var(--ink);
 }
 input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -89,6 +89,27 @@ button{
 button:hover{background:#3a322a}
 
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13.5px}
+
+@media(max-width:640px){
+  .wrap{padding-inline:16px}
+  .nav{height:56px;gap:8px}
+  .logo{font-size:17px}
+  .links{display:flex;gap:4px}
+  .links a{display:grid;place-items:center;min-width:44px;min-height:44px;margin-left:0;font-size:14px}
+  section[id]{scroll-margin-top:64px}
+
+  .hero{padding-block:44px 28px}
+  .hero p{margin-top:12px;font-size:16px}
+  .btn{margin-top:20px}
+  section.wrap{padding-block:24px}
+  .sub{margin-bottom:16px}
+  .grid,.info{gap:12px}
+  .card,.info > div{padding:16px}
+
+  form{max-width:none}
+  footer{padding-block:16px}
+  footer .wrap a.wrap{display:inline-flex;align-items:center;min-height:44px;margin-left:12px;padding-inline:0}
+}
 </style>
 </head>
 <body>
@@ -96,7 +117,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <header>
   <div class="wrap nav">
     <span class="logo">拾光咖啡</span>
-    <nav class="links">
+    <nav class="links" aria-label="主导航">
       <a href="#menu">菜单</a>
       <a href="#about">关于</a>
       <a href="#visit">到店</a>
@@ -116,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <p class="sub">豆单每周更换，以店内黑板为准。</p>
     <div class="grid">
       <article class="card">
-        <h3>手冲单品</h3>
+        <h3>甘大手冲</h3>
         <p>埃塞俄比亚 / 哥伦比亚 / 云南，可指定水温与粉水比。</p>
         <p class="price">¥38</p>
       </article>
@@ -153,13 +174,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     </dl>
   </section>
 
-  <section class="wrap">
+  <section id="contact" class="wrap">
     <h2>留个联系方式</h2>
-    <p class="sub">包场、团购或豆子预订，当天回复。</p>
-    <form action="https://formspree.io/f/REPLACE_ME" method="POST">
-      <input name="name" placeholder="称呼" required>
-      <input name="contact" placeholder="手机号或微信" required>
-      <textarea name="message" rows="4" placeholder="想咨询什么？" required></textarea>
+    <p class="sub">包场、团购或豆子预订，当天回复。联系方式仅用于回复本次留言。</p>
+    <form action="/messages" method="POST">
+      <input name="name" autocomplete="name" maxlength="60" aria-label="称呼" placeholder="称呼" required>
+      <input name="contact" maxlength="100" aria-label="手机号或微信" placeholder="手机号或微信" required>
+      <textarea name="message" maxlength="2000" aria-label="留言内容" rows="4" placeholder="想咨询什么？" required></textarea>
       <button type="submit">发送</button>
     </form>
   </section>

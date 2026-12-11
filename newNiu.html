@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>苏生斗牛</title>
 <style type="text/css">
 	body{ font-family:"Microsoft YaHei",Arial,sans-serif; }
@@ -16,6 +17,19 @@
 	button{ padding:6px 20px; font-size:15px; cursor:pointer; }
 	#display{ margin-top:16px; font-size:18px; font-weight:bold; color:#c0392b; }
 	.hint{ margin-left:60px; color:#888; font-size:13px; }
+	@media(max-width:640px){
+		body{ margin:16px; }
+		#board, #btn-bar, .hint{ margin-left:0; }
+		#board{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); gap:8px; }
+		.row{ display:contents; }
+		.item{ padding:4px 6px; }
+		.item label{ flex:1; min-height:44px; }
+		.item input{ margin:0; width:18px; height:18px; }
+		.count{ box-sizing:border-box; width:48px; min-height:44px; font-size:16px; }
+		#btn-bar{ margin-top:16px; }
+		button{ width:100%; min-height:44px; font-size:16px; }
+		.hint{ margin-top:8px; }
+	}
 </style>
 </head>
 <body>
@@ -78,6 +92,7 @@
 			// 数量下拉框，默认 1，未勾选时禁用
 			var sel = document.createElement('select');
 			sel.className = 'count';
+			sel.setAttribute('aria-label', card.t + ' 的张数');
 			sel.disabled = true;
 			for(var n = 1; n <= 8; n++){
 				var opt = document.createElement('option');
