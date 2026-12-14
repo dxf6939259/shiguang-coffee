@@ -59,8 +59,8 @@ function formError(res, status, message, headers) {
 }
 
 export function createCoffeeServer({ adminPassword, dbPath = './data/messages.sqlite' }) {
-  if (!adminPassword || adminPassword.length < 16) {
-    throw new Error('请设置至少 16 个字符的 ADMIN_PASSWORD，再启动服务器。');
+  if (!adminPassword || adminPassword.length < 8) {
+    throw new Error('请设置至少 8 个字符的 ADMIN_PASSWORD，再启动服务器。');
   }
   const expectedCredentials = hash(`admin:${adminPassword}`);
   const database = resolve(dbPath);
